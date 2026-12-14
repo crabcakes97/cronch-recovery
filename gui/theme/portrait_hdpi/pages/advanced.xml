@@ -14,6 +14,10 @@
 
 			<listbox style="group_list">
 				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="%files_np_w%"/>
+				<listitem name="Cronch tools">
+					<icon res="cronch_chicken"/>
+					<action function="page">cronch_hub</action>
+				</listitem>
 				<listitem name="{@mount_btn}">
 					<icon res="mount_list"/>
 					<action function="page">mount</action>

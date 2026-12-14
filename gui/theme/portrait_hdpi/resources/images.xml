@@ -8,6 +8,7 @@
 	</mousecursor>
 
 	<resources>
+		<image name="cronch_chicken" filename="Cronch/chicken" retainaspect="1"/>
         <!-- Mouse cursor -->
         <image name="cursor" filename="Default/Other/cursor" retainaspect="1"/>
 

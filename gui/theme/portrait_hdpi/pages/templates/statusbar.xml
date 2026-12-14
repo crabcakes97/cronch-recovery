@@ -2,18 +2,14 @@
 <recovery>
 	<templates>
 		<template name="statusbarinfo">
-			<!-- Time, etc. -->
+			<!-- CRONCH branding is independent of the upstream build identifier. -->
+			<image>
+				<placement x="%status_indent_left%" y="%battery_circle_y%"/>
+				<image resource="cronch_chicken"/>
+			</image>
 			<text style="text_status">
-				<condition var1="show_cpu_temp" var2="0"/>
-				<condition var1="center_clock" op="!=" var2="2"/>
-				<placement x="%status_indent_left%" y="%status_info_y%"/>
-				<text>%tw_storage_free_size% MB</text>
-			</text>
-			<text style="text_status">
-				<condition var1="show_cpu_temp" var2="1"/>
-				<condition var1="center_clock" op="!=" var2="2"/>
-				<placement x="%status_indent_left%" y="%status_info_y%"/>
-				<text>{@cpu_temp}</text>
+				<placement x="%status_indent_left%+50" y="%status_info_y%"/>
+				<text>CRONCH</text>
 			</text>
 			<text style="text_status">
 				<condition var1="tw_simulate_actions" var2="1"/>
@@ -23,7 +19,8 @@
 
 			<text style="text_status">
 				<condition var1="center_clock" var2="2"/>
-				<placement x="%status_indent_left%" y="%status_info_y%"/>
+				<condition var1="tw_simulate_actions" op="!=" var2="1"/>
+				<placement x="%center_x%" y="%status_info_y%" placement="5"/>
 				<text>%tw_time%</text>
 			</text>
 			<text style="text_status">

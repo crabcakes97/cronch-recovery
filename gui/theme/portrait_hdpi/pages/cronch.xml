@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<recovery>
+  <pages>
+    <page name="cronch_hub">
+      <action><touch key="back"/><action function="page">advanced</action></action>
+      <background color="%background%"/>
+      <template name="status_bg"/>
+      <template name="statusbarinfo"/>
+      <text style="caption"><placement x="%gl_text_x%" y="%row0_a_y%"/><text>CRONCH TOOLS</text></text>
+      <listbox style="group_list">
+        <placement x="0" y="%row1_1a_y%" w="%screen_w%" h="680"/>
+        <listitem name="Live recovery log"><icon res="overview"/><action function="page">cronch_live_log</action></listitem>
+        <listitem name="Rescue Check"><icon res="wrench"/><action function="page">cronch_rescue</action></listitem>
+        <listitem name="The Coop"><icon res="cronch_chicken"/><action function="page">cronch_coop</action></listitem>
+        <listitem name="Back to Advanced"><icon res="actionbar_back"/><action function="page">advanced</action></listitem>
+      </listbox>
+    </page>
+    <page name="cronch_live_log">
+      <background color="%background%"/>
+      <template name="status_bg"/>
+      <template name="statusbarinfo"/>
+      <text style="caption"><placement x="%gl_text_x%" y="%row0_a_y%"/><text>LIVE RECOVERY LOG</text></text>
+      <text style="text_body1"><placement x="%gl_text_x%" y="%row1_1a_y%"/><text>Scroll up to pause. Scroll to the end to follow again.</text></text>
+      <console>
+        <placement x="%col1_x%" y="%console_y%" w="%console_width%" h="%console_action_height%"/>
+        <font resource="fixed"/>
+      </console>
+      <template name="cronch_tools_back"/>
+    </page>
+    <page name="cronch_rescue">
+      <background color="%background%"/>
+      <template name="status_bg"/>
+      <template name="statusbarinfo"/>
+      <text style="caption"><placement x="%gl_text_x%" y="%row0_a_y%"/><text>RESCUE CHECK / READ ONLY</text></text>
+      <text style="text_body1"><condition var1="tw_has_boot_slots" var2="1"/><placement x="%gl_text_x%" y="%row1_1a_y%"/><text>Active slot: %tw_active_slot%</text></text>
+      <text style="text_body1"><condition var1="tw_has_boot_slots" op="!=" var2="1"/><placement x="%gl_text_x%" y="%row1_1a_y%"/><text>No A/B slot information reported.</text></text>
+      <text style="text_body1"><placement x="%gl_text_x%" y="%row2_1a_y%"/><text>Recovery-reported free space: %tw_storage_free_size% MB</text></text>
+      <text style="text_body1"><placement x="%gl_text_x%" y="%row3_2_y%"/><text>Other slot and stock restore path are not verified.</text></text>
+      <template name="cronch_tools_back"/>
+    </page>
+    <page name="cronch_coop">
+      <background color="%background%"/>
+      <template name="status_bg"/>
+      <template name="statusbarinfo"/>
+      <text style="caption"><placement x="%gl_text_x%" y="%row0_a_y%"/><text>THE COOP / LORE ONLY</text></text>
+      <text style="text_body1"><placement x="%gl_text_x%" y="%row1_1a_y%"/><text>Poultry Council: quorum by peck count.</text></text>
+      <text style="text_body1"><placement x="%gl_text_x%" y="%row2_1a_y%"/><text>Cronchometer: extra crispy.</text></text>
+      <text style="text_body1"><placement x="%gl_text_x%" y="%row3_2_y%"/><text>Goose Affairs: access denied.</text></text>
+      <template name="cronch_tools_back"/>
+    </page>
+  </pages>
+  <templates>
+    <template name="cronch_tools_back">
+      <button style="actionbar">
+        <placement x="%ab_back_x%" y="%ab_y%" placement="4"/>
+        <action function="page">cronch_hub</action>
+      </button>
+      <image><placement x="%ab_back_x%" y="%ab_y%" placement="4"/><image resource="actionbar_back"/></image>
+      <action><touch key="back"/><action function="page">cronch_hub</action></action>
+    </template>
+  </templates>
+</recovery>
