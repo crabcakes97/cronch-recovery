@@ -85,7 +85,11 @@ jobs:
           cd "$ANDROID_TOP"
           export ALLOW_MISSING_DEPENDENCIES=true
           export LC_ALL=C
-          if [[ "$FLAVOR" == cronch ]]; then export FOX_BUILD_DEVICE=nevada; fi
+          if [[ "$FLAVOR" == cronch ]]; then
+            export FOX_BUILD_DEVICE=nevada
+            # AndroidProducts.mk already lists these Nevada variants.
+            sed -i -E '/^[[:space:]]*add_lunch_combo[[:space:]]+twrp_nevada-(user|userdebug|eng)[[:space:]]*$/d' device/motorola/nevada/vendorsetup.sh
+          fi
           set +e
           set +o pipefail
           source build/envsetup.sh
