@@ -90,14 +90,35 @@ jobs:
             # AndroidProducts.mk already lists these Nevada variants.
             sed -i -E '/^[[:space:]]*add_lunch_combo[[:space:]]+twrp_nevada-(user|userdebug|eng)[[:space:]]*$/d' device/motorola/nevada/vendorsetup.sh
           fi
-          set +e
-          set +o pipefail
-          source build/envsetup.sh
-          env_status=$?
-          set -e
-          set -o pipefail
-          test "$env_status" = 0
-          lunch twrp_nevada-eng
+          # Test the loaded build tools, not the status of envsetup’s last command.
+          env_status=0
+          if source build/envsetup.sh; then
+            :
+          else
+            env_status=$?
+          fi
+          set -e -o pipefail
+          echo "envsetup.sh returned $env_status"
+          for build_fn in lunch get_build_var mka; do
+            if ! declare -F "$build_fn" >/dev/null; then
+              echo "::error::envsetup did not define $build_fn (status $env_status)"
+              exit 1
+            fi
+          done
+          echo "Selecting twrp_nevada-eng"
+          if lunch twrp_nevada-eng; then
+            :
+          else
+            lunch_status=$?
+            echo "::error::lunch twrp_nevada-eng failed (status $lunch_status)"
+            exit "$lunch_status"
+          fi
+          target_device=$(get_build_var TARGET_DEVICE)
+          if [[ "$target_device" != nevada || "${TARGET_BUILD_VARIANT:-}" != eng ]]; then
+            echo "::error::Unexpected build target: $target_device/${TARGET_BUILD_VARIANT:-unset}"
+            exit 1
+          fi
+          echo "Verified Nevada eng target; starting vendor_boot build"
           if [[ "$FLAVOR" == cronch ]]; then
             mka adbd vendorbootimage -j4
           else
